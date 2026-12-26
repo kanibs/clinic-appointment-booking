@@ -1,7 +1,6 @@
 # Database schema (version 1)
 
 ## Diagram
-![Database schema](schema-design.png)
 
 ```mermaid
 erDiagram
@@ -82,9 +81,10 @@ erDiagram
 * Together they describe one slot: who, which day and when.
 * Consider below table:
 
-|doctor|date|start|patient|status|
-|Dr. John|2024-06-01|10:00|Asha|Cancelled|
-|Dr. John|2024-06-01|10:00|Ravi|ACTIVE|
+| Doctor    | Date       | Start | Patient | Status    |
+|-----------|------------|-------|---------|-----------|
+| Dr. John  | 2024-06-01 | 10:00 | Asha    | Cancelled |
+| Dr. John  | 2024-06-01 | 10:00 | Ravi    | ACTIVE    |
 
 * If the rule used only the three columns, the database would reject Ravi's booking because of Asha's old row. 
   * So the rule is: these three must be unique among Active rows only. That is what a *partial unique index* does.

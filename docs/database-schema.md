@@ -75,3 +75,17 @@ erDiagram
 - Cancel and reschedule are allowed up to 2 hours before the appointment.
 - Viewing or cancelling a booking needs the booking reference and phone number.
 - Rescheduling updates the same appointment row in one transaction. The doctor cannot change.
+
+# Double booking vs cancellation. 
+* For checking the double booking, we will use four attributes in Appointment Table: doctor_id, appointment_date, start_time and status.
+* The first three are enough to spot that a double booking is being attempted to be made.
+* Together they describe one slot: who, which day and when.
+* Consider below table:
+
+|doctor|date|start|patient|status|
+|Dr. John|2024-06-01|10:00|Asha|Cancelled|
+|Dr. John|2024-06-01|10:00|Ravi|ACTIVE|
+
+* If the rule used only the three columns, the database would reject Ravi's booking because of Asha's old row. 
+  * So the rule is: these three must be unique among Active rows only. That is what a *partial unique index* does.
+* Status is also needed because a cancelled booking stays in the table as history, but it no longer occupies the slot.
